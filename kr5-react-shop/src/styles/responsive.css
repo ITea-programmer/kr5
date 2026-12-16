@@ -1,0 +1,416 @@
+/*
+  Адаптивные стили для КР №3.
+  Подход: Mobile First.
+  Базовые стили — для мобильного экрана (без медиазапросов).
+  Расширения — через min-width.
+*/
+
+/* =========================================
+   0. Базовый сброс и защита от скролла
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, 
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  padding-top: 0; /* На мобильных шапка статична, отступ не нужен */
+}
+
+img, 
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   1. Контейнеры и секции
+   ========================================= */
+.hero,
+.section,
+.site-header__inner,
+.catalog-layout,
+.product-detail,
+.aside-info,
+.breadcrumbs,
+.site-footer__text,
+.site-footer__inner,
+.site-footer__bottom-inner {
+  width: min(100% - 32px, var(--container-width, 1100px));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(24px, 5vw, 64px);
+}
+
+/* =========================================
+   2. Навигация (Mobile First)
+   ========================================= */
+.site-header {
+  position: static; /* На мобильных шапка в потоке */
+}
+
+.site-header__inner {
+  padding: var(--space-md) var(--space-sm);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  margin-top: var(--space-sm);
+  scrollbar-width: none; /* Firefox */
+}
+
+.site-nav__list::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.site-nav__link {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+
+/* ПЛАНШЕТ И ДЕСКТОП (>= 768px) */
+@media (min-width: 768px) {
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+
+  body {
+    padding-top: 100px; /* Отступ под фиксированную шапку */
+  }
+
+  .site-nav__list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+    gap: var(--space-md);
+    padding-bottom: 0;
+    margin-top: 0;
+  }
+
+  .site-nav__link {
+    font-size: inherit;
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+/* =========================================
+   3. Сетка карточек
+   ========================================= */
+.products-grid {
+  display: grid; /* Явное объявление, если в style.css его нет или оно другое */
+  grid-template-columns: 1fr; /* 1 колонка на мобильном */
+  gap: var(--space-md);
+}
+
+.product-card {
+  min-width: 0; /* Защита Grid от переполнения контентом */
+}
+
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   4. Каталог и фильтр
+   ========================================= */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: 
+    "filters" 
+    "products";
+  gap: var(--space-lg);
+}
+
+/* На мобильном grid-template-areas сам поставит фильтры сверху */
+
+@media (min-width: 768px) {
+  .catalog-layout {
+    grid-template-columns: 260px 1fr;
+    grid-template-areas: "filters products";
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 100px; /* Отступ от фиксированной шапки */
+    align-self: start;
+  }
+}
+
+/* =========================================
+   5. Детальная страница товара
+   ========================================= */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .product-detail {
+    grid-template-columns: 1fr 320px;
+    gap: var(--space-xl);
+  }
+}
+
+/* =========================================
+   6. Таблица характеристик
+   ========================================= */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--space-lg);
+}
+
+.product-table {
+  width: 100%;
+  min-width: 600px; /* Чтобы таблица не сжималась сильнее */
+  border-collapse: collapse;
+}
+
+/* =========================================
+   7. Форма заявки
+   ========================================= */
+.order-form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  width: 100%;
+  min-height: 44px; /* Удобно для пальца */
+  font-size: 16px; /* Предотвращает зум на iOS */
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--checkbox,
+  .order-form__actions {
+    grid-column: 1 / -1; /* На всю ширину */
+  }
+}
+
+/* =========================================
+   8. Кнопка «Наверх»
+   ========================================= */
+.scroll-top {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 768px) {
+  .scroll-top {
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* =========================================
+   9. Модальное окно
+   ========================================= */
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: var(--space-lg);
+}
+
+/* =========================================
+   10. Фокус и доступность
+   ========================================= */
+/* Общий стиль фокуса */
+.button:focus-visible,
+.filters-form .button:focus-visible,
+button[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Белый фокус для темных кнопок */
+.button--primary:focus-visible,
+.scroll-top:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* =========================================
+   11. Адаптация футера (только медиазапросы!)
+   ========================================= */
+   
+/* Базовые стили футера теперь в style.css. 
+   Здесь только изменения для мобильных. */
+
+@media (max-width: 767px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr; /* Одна колонка на мобильном */
+    padding: var(--space-xl) var(--space-md);
+    text-align: center; /* Центрируем текст */
+  }
+  
+  .site-footer__desc {
+    margin: 0 auto; /* Центрируем описание */
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: column; /* Колонка для копирайта */
+    gap: var(--space-sm);
+    text-align: center;
+    padding: 0 var(--space-md);
+  }
+}
+
+/* =========================================
+   ИСПРАВЛЕНИЕ БУРГЕР-МЕНЮ
+   ========================================= */
+
+/* Прячем чекбокс везде */
+.site-nav__toggle {
+  display: none;
+}
+
+/* На ПК бургер не нужен */
+.site-nav__burger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px;
+  background: transparent;
+  border: none;
+}
+
+.site-nav__burger span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-white);
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+/* --- МОБИЛЬНАЯ ВЕРСИЯ (до 767px) --- */
+@media (max-width: 767px) {
+  /* Шапка должна иметь свой фон и высокий z-index, 
+     чтобы меню выезжало из-под неё, но контент страницы был ниже */
+  .site-header {
+    position: relative !important;
+    background-color: var(--color-footer-bg) !important;
+    z-index: 1000 !important;
+  }
+
+  .site-header__inner {
+    display: flex !important;
+    justify-content: space-between !important; 
+    align-items: center !important;
+    position: relative !important;
+  }
+
+  /* Показываем бургер */
+  .site-nav__burger {
+    display: flex !important; 
+    margin-left: auto; 
+    z-index: 1002 !important; /* Бургер выше всего, включая открытое меню */
+  }
+
+  /* Выпадающее меню */
+  .site-nav__list {
+    display: none; /* Скрыто по умолчанию */
+    flex-direction: column !important;
+    position: absolute !important;
+    top: 100% !important; 
+    left: 0 !important;
+    width: 100% !important;
+    
+    background-color: var(--color-footer-bg) !important; 
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    padding: var(--space-md) 0 !important; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
+    
+    /* Исправление перекрытия: z-index должен быть меньше бургера, но больше контента */
+    z-index: 999 !important; 
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Показываем меню при клике */
+  .site-nav__toggle:checked ~ .site-nav .site-nav__list {
+    display: flex !important;
+  }
+
+  /* Анимация крестика */
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg) !important;
+  }
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(2) {
+    opacity: 0 !important;
+  }
+  .site-nav__toggle:checked ~ .site-nav__burger span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg) !important;
+  }
+  
+  /* Пункты меню */
+  .site-nav__item {
+    width: 100% !important;
+  }
+
+  /* Ссылки */
+  .site-nav__link {
+    display: block !important;
+    text-align: left !important;
+    width: 100% !important;
+    padding: 14px var(--space-lg) !important;
+    font-size: 16px !important;
+    border-radius: 0 !important;
+    white-space: normal !important; 
+    color: var(--color-header-text) !important;
+  }
+
+  /* Активная ссылка */
+  .site-nav__link--active {
+    background-color: rgba(255, 255, 255, 0.1) !important; 
+    border-left: 4px solid var(--color-primary) !important;
+    padding-left: calc(var(--space-lg) - 4px) !important;
+  }
+}

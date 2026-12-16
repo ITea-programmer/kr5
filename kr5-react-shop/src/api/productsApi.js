@@ -1,0 +1,18 @@
+const PRODUCTS_URL = '/products.json';
+
+export async function getProducts() {
+  const response = await fetch(PRODUCTS_URL);
+  if (!response.ok) {
+    throw new Error('Не удалось загрузить список товаров');
+  }
+  return response.json();
+}
+
+export async function getProductById(productId) {
+  const products = await getProducts();
+  const product = products.find((p) => p.id === productId);
+  if (!product) {
+    throw new Error('Товар не найден');
+  }
+  return product;
+}
