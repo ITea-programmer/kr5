@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/kr5/',   
+   base: '/kr5/kr5-react-shop/',   
 })
